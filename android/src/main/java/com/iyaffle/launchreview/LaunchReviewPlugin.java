@@ -8,7 +8,6 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.PluginRegistry.Registrar;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -16,7 +15,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.net.Uri;
-import 	android.content.pm.ActivityInfo;
+import android.content.pm.ActivityInfo;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -35,16 +34,15 @@ public class LaunchReviewPlugin implements MethodCallHandler, FlutterPlugin, Act
         return plugin;
     }
 
-    /**
-     * Plugin registration.
-     */
-    public static void registerWith(Registrar registrar) {
-        register(new LaunchReviewPlugin(), registrar.messenger(), registrar.activity());
-    }
-
     @Override
     public void onMethodCall(MethodCall call, Result result) {
         if (call.method.equals("launch")) {
+            // Null check for activity - it may not be attached yet in v2 embedding lifecycle
+            if (activity == null) {
+                result.error("NO_ACTIVITY", "Plugin not attached to an activity", null);
+                return;
+            }
+            
             String appId = call.argument("android_id");
 
             if (appId == null) {

@@ -6,6 +6,25 @@ A Flutter plugin to assist in leaving user reviews/ratings in Google Play Store 
 
 > *NOTE:* Please feel free to send a PR to add more functionalities.
 
+## Requirements
+
+- **Flutter 2.0 or later**
+- For Flutter 1.x projects, use `launch_review: 2.0.0`
+
+## Installation
+
+Add to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+  launch_review: ^3.0.2
+```
+
+Then run:
+```bash
+flutter pub get
+```
+
 ### iOS
 Thanks to [Edouard Marquez](https://github.com/g123k) for adding the iOS functionality.
 
